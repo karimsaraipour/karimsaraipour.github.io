@@ -1,0 +1,293 @@
+/* Karim Saraipour: personal site styles */
+
+:root {
+  /* palette */
+  --bg: #141414;
+  --card: #1b1b1b;
+  --border: #2a2a2a;
+  --border-strong: #2f2f2f;
+  --text: #ece8e1;
+  --text-strong: #ffffff;
+  --text-soft: #d4d0c9;
+  --muted: #a8a39b;
+  --faint: #8a857e;
+  --accent: #f0a48f;
+  --accent-hover: #ffc4b3;
+  --pill-bg: #1f1f1f;
+
+  /* tag / chip tints: background + foreground */
+  --tint-neutral-bg: #242424;
+  --tint-neutral-fg: #c9c4bc;
+  --tint-coral-bg: #2a1f1c;
+  --tint-coral-fg: #f6c2b4;
+  --tint-blue-bg: #1c2430;
+  --tint-blue-fg: #b9cff0;
+  --tint-green-bg: #1d2a22;
+  --tint-green-fg: #b6e2c4;
+  --tint-purple-bg: #261f2e;
+  --tint-purple-fg: #d8c4f0;
+  --tint-gold-bg: #2c2618;
+  --tint-gold-fg: #ecd9a6;
+  --tint-teal-bg: #1c2a2a;
+  --tint-teal-fg: #b0e0e0;
+  --tint-grey-fg: #d4d0c9;
+
+  /* type */
+  --serif: "EB Garamond", Georgia, serif;
+  --sans: Inter, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--serif);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--accent-hover);
+}
+
+/* Visible keyboard focus on every link */
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.pill:focus-visible {
+  border-radius: 999px;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 80px 24px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+/* ---------- header ---------- */
+.masthead {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+.avatar {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+img.avatar {
+  object-fit: cover;
+  display: block;
+}
+.name-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+h1 {
+  margin: 0;
+  font-size: 50px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.tagline {
+  margin: 0;
+  font-size: 19px;
+  font-style: italic;
+  color: var(--muted);
+}
+
+/* ---------- link pills ---------- */
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 500;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+}
+.pill:hover {
+  color: var(--text);
+}
+
+/* ---------- sections ---------- */
+section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.bio {
+  gap: 18px;
+}
+.bio p {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.55;
+}
+.highlight {
+  color: var(--text-strong);
+}
+h2 {
+  margin: 0 0 4px;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.interests h2 {
+  margin-bottom: 0;
+}
+.research {
+  gap: 16px;
+}
+
+/* ---------- interest chips ---------- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--sans);
+  font-size: 14px;
+}
+.chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+/* ---------- tint modifiers (shared by chips, tags, date pills) ---------- */
+.tint-neutral { background: var(--tint-neutral-bg); color: var(--tint-neutral-fg); }
+.tint-coral { background: var(--tint-coral-bg); color: var(--tint-coral-fg); }
+.tint-blue { background: var(--tint-blue-bg); color: var(--tint-blue-fg); }
+.tint-green { background: var(--tint-green-bg); color: var(--tint-green-fg); }
+.tint-purple { background: var(--tint-purple-bg); color: var(--tint-purple-fg); }
+.tint-gold { background: var(--tint-gold-bg); color: var(--tint-gold-fg); }
+.tint-teal { background: var(--tint-teal-bg); color: var(--tint-teal-fg); }
+.tint-grey { background: var(--tint-neutral-bg); color: var(--tint-grey-fg); }
+
+/* ---------- paper cards ---------- */
+.paper {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+}
+.tag {
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.paper h3 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+.paper h3 a,
+.paper h3 a:hover {
+  color: var(--text);
+}
+.authors {
+  margin: 0;
+  font-size: 17px;
+  color: var(--muted);
+}
+.authors .me {
+  color: var(--text);
+}
+.summary {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.45;
+  color: var(--text-soft);
+}
+.paper-links {
+  display: flex;
+  gap: 16px;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+}
+.paper-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+}
+.more {
+  margin: 4px 0 0;
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* ---------- news ---------- */
+.news-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.news-row {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+}
+.news-date {
+  flex: 0 0 84px;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 0;
+  text-align: center;
+  border-radius: 999px;
+}
+.news-row p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+footer {
+  font-size: 15px;
+  font-style: italic;
+  color: var(--faint);
+}
